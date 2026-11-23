@@ -190,8 +190,14 @@ void Engine::processReply(const SmartMet::BroadcastMessage& theMessage)
       return;
     }
 
-    // Create a new backend
     const auto& host = theMessage.host();
+
+    // The message is an unauthenticated datagram: a negative throttle limit must not
+    // throw from the conversions below, which would terminate the IO thread
+    if (host.throttle() < 0)
+      return;
+
+    // Create a new backend
     BackendServerPtr theServer(
         new BackendServer(theMessage.name(),
                           host.ip(),
