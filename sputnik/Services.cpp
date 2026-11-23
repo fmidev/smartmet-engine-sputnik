@@ -228,7 +228,9 @@ bool Services::latestSequence(int itsSequenceNumber)
                     << (*it)->URI() << '\n';
 #endif
 
-          // Remove this entry as it has unmatching sequence number
+          // Remove this entry as it has unmatching sequence number. The prefix entry was
+          // registered with the frontend URI and the sequence number of the service.
+          itsPrefixMap.removeBackend(theURIs.first, *it);
           theURIs.second.second->removeBackend(
               (*it)->Backend()->Name(), (*it)->Backend()->Port(), *itsReactor);
           it = (*theURIs.second.first).erase(it);

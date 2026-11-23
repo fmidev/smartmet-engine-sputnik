@@ -5,6 +5,7 @@
 #include "InverseLoadForwarder.h"
 #include "LeastConnectionsForwarder.h"
 #include "RandomForwarder.h"
+#include "Services.h"
 #include "StickyForwarder.h"
 #include "URIPrefixMap.h"
 #include <boost/test/included/unit_test.hpp>
@@ -92,6 +93,29 @@ BOOST_AUTO_TEST_CASE(uri_prefix_map)
   // Removing an unknown backend is harmless
   map.removeBackend("/edr", service("b9", 8080, 1));
   BOOST_CHECK_EQUAL(map("/edr/x"), "/edr");
+}
+
+// The services of the earlier discovery cycles are dropped when a new sequence begins. Their
+// prefix registrations must go with them: the registrations include the sequence number, so
+// the prefix map used to grow by one entry per backend and cycle, and the prefix of a service
+// with no backends left was still in use.
+
+BOOST_AUTO_TEST_CASE(prefix_is_dropped_with_old_sequence)
+{
+  Services services;
+  services.setReactor(reactor());
+
+  for (int seq = 1; seq <= 3; seq++)
+  {
+    services.latestSequence(seq);
+    services.addService(service("b1", 8080, seq), "/x", 1.0F, 0);
+    BOOST_CHECK_EQUAL(services.itsPrefixMap("/x/y"), "/x");
+  }
+
+  // The backend does not reply during the next cycle
+  services.latestSequence(4);
+  BOOST_CHECK(services.itsServicesByURI.at("/x").first->empty());
+  BOOST_CHECK_EQUAL(services.itsPrefixMap("/x/y"), "/x/y");
 }
 
 BOOST_AUTO_TEST_CASE(random_forwarder)
