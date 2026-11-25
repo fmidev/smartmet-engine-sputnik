@@ -152,6 +152,11 @@ void Engine::processRequest(const SmartMet::BroadcastMessage& theMessage,
 
   try
   {
+    // A message without its required fields was not parsed from a valid datagram. Its
+    // default type is a request, which must not be answered.
+    if (!theMessage.IsInitialized())
+      return;
+
     switch (theMessage.messagetype())
     {
       case BroadcastMessage::SERVICE_DISCOVERY_REQUEST:

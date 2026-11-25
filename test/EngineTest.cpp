@@ -55,3 +55,30 @@ BOOST_AUTO_TEST_CASE(reply_with_negative_throttle_is_ignored)
   BOOST_CHECK_NO_THROW(engine.processReply(message));
   BOOST_CHECK(engine.getServices().itsServicesByURI.empty());
 }
+
+// A request is an unauthenticated UDP datagram too. One which cannot be parsed, an empty one
+// for example, leaves the message without its required fields, and the default message type
+// is a discovery request: it must not be answered with the list of services.
+
+BOOST_AUTO_TEST_CASE(invalid_request_is_not_answered)
+{
+  Engine::Sputnik::Engine engine("cnf/sputnik.conf");
+  engine.launch(Engine::Sputnik::Unknown, &reactor());
+
+  std::string response;
+
+  BroadcastMessage empty;
+  BOOST_CHECK(!empty.ParseFromString(""));
+  engine.processRequest(empty, response);
+  BOOST_CHECK(response.empty());
+
+  BroadcastMessage request;
+  request.set_messagetype(BroadcastMessage::SERVICE_DISCOVERY_REQUEST);
+  request.set_name("frontend");
+  request.set_seqnum(7);
+  engine.processRequest(request, response);
+
+  BroadcastMessage reply;
+  BOOST_CHECK(reply.ParseFromString(response));
+  BOOST_CHECK_EQUAL(reply.seqnum(), 7);
+}

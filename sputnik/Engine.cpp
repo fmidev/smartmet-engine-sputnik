@@ -325,10 +325,10 @@ void Engine::handleFrontendRead(const boost::system::error_code& e, std::size_t 
       // Construct a std::string from the buffer contents
       std::string receiveBuffer(itsReceiveBuffer.begin(), bytes_transferred);
       SmartMet::BroadcastMessage message;
-      message.ParseFromString(receiveBuffer);
 
-      // Call the Reply processing function
-      processReply(message);
+      // Call the Reply processing function, unless the datagram is not a whole message
+      if (message.ParseFromString(receiveBuffer))
+        processReply(message);
     }
 
     // Start a new receive event
@@ -443,13 +443,14 @@ void Engine::handleBackendRead(const boost::system::error_code& e, std::size_t b
       std::string receiveBuffer(itsReceiveBuffer.begin(), bytes_transferred);
       std::string responseBuffer;
       SmartMet::BroadcastMessage message;
-      message.ParseFromString(receiveBuffer);
+      const bool valid = message.ParseFromString(receiveBuffer);
 
       if (Spine::Reactor::isShuttingDown())
         return;
 
-      // Call the Reply processing function
-      processRequest(message, responseBuffer);
+      // Call the Reply processing function, unless the datagram is not a whole message
+      if (valid)
+        processRequest(message, responseBuffer);
 
       // Send response back to sender if responseBuffer is not empty
       if (!responseBuffer.empty())
