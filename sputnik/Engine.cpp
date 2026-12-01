@@ -616,7 +616,7 @@ void Engine::setBackendAlive(const std::string& theHostName,
     {
       if (!itsServices.queryBackendAlive(theHostName, thePort))
       {
-        std::cout << Fmi::SecondClock::local_time() << "Backend " << theHostName << ":" << thePort
+        std::cout << Fmi::SecondClock::local_time() << " Backend " << theHostName << ":" << thePort
                   << " set alive\n";
       }
 
