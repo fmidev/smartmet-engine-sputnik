@@ -3,7 +3,7 @@
 %define SPECNAME smartmet-engine-%{DIRNAME}
 Summary: SmartMet Sputnik cluster management engine
 Name: %{SPECNAME}
-Version: 26.11.13
+Version: 26.12.2
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Engines
@@ -24,8 +24,8 @@ BuildRequires: rpm-build
 BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: %{smartmet_boost}-devel
-BuildRequires: smartmet-library-spine-devel >= 26.11.6-2
-BuildRequires: smartmet-library-macgyver-devel >= 26.10.16
+BuildRequires: smartmet-library-spine-devel >= 26.12.2
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.2
 %if 0%{?rhel} && 0%{rhel} < 9
 # RHEL 8: protobuf 3.21 (protobuf21), the same runtime OpenTelemetry in spine uses
 BuildRequires: protobuf-compiler >= 3.21
@@ -37,16 +37,16 @@ BuildRequires: protobuf-devel
 Requires: protobuf
 %endif
 Requires: smartmet-server >= 26.10.17
-Requires: smartmet-library-spine >= 26.11.6-2
-Requires: smartmet-library-macgyver >= 26.10.17
+Requires: smartmet-library-spine >= 26.12.2
+Requires: smartmet-library-macgyver >= 26.12.2
 Requires: %{smartmet_boost}-system
 Requires: %{smartmet_boost}-thread
 #TestRequires: gcc-c++
 #TestRequires: make
 #TestRequires: %{smartmet_boost}-devel
 #TestRequires: protobuf-devel
-#TestRequires: smartmet-library-macgyver-devel >= 26.10.16
-#TestRequires: smartmet-library-spine-devel >= 26.11.6-2
+#TestRequires: smartmet-library-macgyver-devel >= 26.12.2
+#TestRequires: smartmet-library-spine-devel >= 26.12.2
 Provides: %{SPECNAME}
 Obsoletes: smartmet-brainstorm-sputnik < 16.11.1
 Obsoletes: smartmet-brainstorm-sputnik-debuginfo < 16.11.1
@@ -89,6 +89,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/engines/%{DIRNAME}
 
 %changelog
+* Wed Dec 2 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.2-1.fmi
+- Discovery replies with a negative throttle limit are ignored
+
 * Fri Nov 13 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.11.13-1.fmi
 - Include cleanup: headers include what they use and prefer forward declarations,
   unnecessary includes removed. No functional changes, but code using these headers may
