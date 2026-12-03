@@ -3,7 +3,7 @@
 %define SPECNAME smartmet-engine-%{DIRNAME}
 Summary: SmartMet Sputnik cluster management engine
 Name: %{SPECNAME}
-Version: 26.12.2
+Version: 26.12.3
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Engines
@@ -24,8 +24,8 @@ BuildRequires: rpm-build
 BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: %{smartmet_boost}-devel
-BuildRequires: smartmet-library-spine-devel >= 26.12.2
-BuildRequires: smartmet-library-macgyver-devel >= 26.12.2
+BuildRequires: smartmet-library-spine-devel >= 26.12.3
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.3
 %if 0%{?rhel} && 0%{rhel} < 9
 # RHEL 8: protobuf 3.21 (protobuf21), the same runtime OpenTelemetry in spine uses
 BuildRequires: protobuf-compiler >= 3.21
@@ -36,17 +36,17 @@ BuildRequires: protobuf-compiler
 BuildRequires: protobuf-devel
 Requires: protobuf
 %endif
-Requires: smartmet-server >= 26.10.17
-Requires: smartmet-library-spine >= 26.12.2
-Requires: smartmet-library-macgyver >= 26.12.2
+Requires: smartmet-server >= 26.12.3
+Requires: smartmet-library-spine >= 26.12.3
+Requires: smartmet-library-macgyver >= 26.12.3
 Requires: %{smartmet_boost}-system
 Requires: %{smartmet_boost}-thread
 #TestRequires: gcc-c++
 #TestRequires: make
 #TestRequires: %{smartmet_boost}-devel
 #TestRequires: protobuf-devel
-#TestRequires: smartmet-library-macgyver-devel >= 26.12.2
-#TestRequires: smartmet-library-spine-devel >= 26.12.2
+#TestRequires: smartmet-library-macgyver-devel >= 26.12.3
+#TestRequires: smartmet-library-spine-devel >= 26.12.3
 Provides: %{SPECNAME}
 Obsoletes: smartmet-brainstorm-sputnik < 16.11.1
 Obsoletes: smartmet-brainstorm-sputnik-debuginfo < 16.11.1
@@ -89,6 +89,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/smartmet/engines/%{DIRNAME}
 
 %changelog
+* Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-1.fmi
+- Repackaged due to the ABI change of the date library in macgyver
+
 * Wed Dec 2 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.2-1.fmi
 - Discovery replies with a negative throttle limit are ignored
 
