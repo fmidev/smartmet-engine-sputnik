@@ -37,7 +37,7 @@
       "udpListenerAddress": { "type": "string", "default": "127.0.0.1", "doc": "Backend: address listening to the discovery requests." },
       "udpListenerPort": { "type": "int", "default": 31337, "min": 1, "max": 65535, "doc": "Backend: port listening to the discovery requests." },
       "comment": { "type": "string", "default": "No comments associated with this server" },
-      "throttle": { "type": "int", "default": 0, "min": 0, "doc": "Backend: most unanswered transfers to this backend; 0 = unlimited." },
+      "throttle": { "type": "int", "default": 0, "min": 0, "doc": "Backend: most unanswered transfers to this backend; 0 = unlimited. A negative value wraps to a huge unsigned limit and the backend fails to build its discovery replies." },
       "httpPort": {
         "type": "int",
         "removed": "since smartmet-engine-sputnik 26.3.9 the announced HTTP port is the server's own port (the port setting or --port)"
