@@ -1,0 +1,47 @@
+{
+  "schema": "smartmet-config-schema/1",
+  "module": "engines.sputnik",
+  "package": "smartmet-engine-sputnik",
+  "format": "libconfig",
+  "doc": "Sputnik engine: service discovery between frontends and backends over UDP, and request forwarding.",
+  "root": {
+    "type": "group",
+    "settings": {
+      "backendUdpListeners": {
+        "type": "oneOf",
+        "doc": "Frontend: the addresses (ip:port, direct or broadcast) the discovery requests are sent to.",
+        "options": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }]
+      },
+      "frontendUdpAddress": { "type": "string", "default": "0.0.0.0", "doc": "Frontend: address bound for the backend replies." },
+      "frontendUdpPort": { "type": "int", "default": 0, "min": 0, "max": 65535, "doc": "Frontend: port bound for the backend replies; 0 = chosen by the OS." },
+      "forwarding": {
+        "type": "string",
+        "default": "random",
+        "enum": ["random", "doublerandom", "inverseload", "inverseconnections", "leastconnections", "exponentialconnections", "sticky"],
+        "doc": "Frontend: how a backend is chosen for a request."
+      },
+      "balance_factor": { "type": "float", "default": 2.0, "doc": "Frontend: balancing coefficient; in sticky mode the load limit relative to the least loaded backend." },
+      "sticky_cookie": { "type": "string", "default": "smartmet-session-id", "doc": "Frontend: cookie used as the sticky key; empty = IP and User-Agent only." },
+      "heartbeat": {
+        "type": "group",
+        "doc": "Frontend: the discovery cycle.",
+        "settings": {
+          "interval": { "type": "int", "default": 5, "min": 1, "unit": "seconds" },
+          "timeout": { "type": "int", "default": 2, "min": 1, "unit": "seconds", "doc": "Time to collect the replies." },
+          "max_skipped_cycles": { "type": "int", "default": 2, "min": 0, "doc": "Cycles without any replies before the backends are dropped." }
+        }
+      },
+      "pause": { "type": "bool", "default": false, "doc": "Backend: start in the paused state." },
+      "hostname": { "type": "string", "default": "localhost", "doc": "Backend: name announced to the frontends." },
+      "httpAddress": { "type": "string", "default": "127.0.0.1", "doc": "Backend: HTTP address announced to the frontends." },
+      "udpListenerAddress": { "type": "string", "default": "127.0.0.1", "doc": "Backend: address listening to the discovery requests." },
+      "udpListenerPort": { "type": "int", "default": 31337, "min": 1, "max": 65535, "doc": "Backend: port listening to the discovery requests." },
+      "comment": { "type": "string", "default": "No comments associated with this server" },
+      "throttle": { "type": "int", "default": 0, "min": 0, "doc": "Backend: most unanswered transfers to this backend; 0 = unlimited. A negative value wraps to a huge unsigned limit and the backend fails to build its discovery replies." },
+      "httpPort": {
+        "type": "int",
+        "removed": "since smartmet-engine-sputnik 26.3.9 the announced HTTP port is the server's own port (the port setting or --port)"
+      }
+    }
+  }
+}
