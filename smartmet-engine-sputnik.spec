@@ -59,6 +59,9 @@ SmartMet Sputnik cluster management engine
 Summary: SmartMet %{SPECNAME} development headers
 Group: SmartMet/Development
 Provides: %{SPECNAME}-devel
+Requires: smartmet-library-spine-devel
+Requires: smartmet-library-macgyver-devel
+Requires: %{smartmet_boost}-devel
 Obsoletes: smartmet-brainstorm-sputnik-devel < 16.11.1
 %description -n %{SPECNAME}-devel
 SmartMet %{SPECNAME} development headers.
